@@ -11,7 +11,7 @@ An interactive, non-commercial fan prototype inspired by the handcrafted ice wor
 - Pure HTML5, CSS3, and vanilla JavaScript
 - Clay-like micro-interactions and scroll-based ice-world storytelling
 - Responsive desktop and mobile layouts
-- Sound controls, episode theatre, and a hidden `NOOT` Easter egg
+- Sound controls, a two-film Pingu dance selector using each video’s original audio, and a hidden `NOOT` Easter egg
 - Reduced-motion support and keyboard-friendly interactions
 
 ## Run locally

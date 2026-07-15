@@ -277,6 +277,7 @@
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) {
       if (heroVideo) heroVideo.pause();
+      pauseCinemaVideo();
       if (iceAudio && iceAudio.context.state === "running") {
         iceAudio.context.suspend();
       }
@@ -514,86 +515,143 @@
     });
   }
 
-  /* ---------- Click-to-load ice sound cinema ---------- */
+  /* ---------- Click-to-load official Pingu dance film ---------- */
 
   const cinemaDialog = document.getElementById("cinema-dialog");
   const cinemaPlayer = document.getElementById("cinema-player");
   const openCinemaButtons = document.querySelectorAll("[data-open-cinema]");
+  const cinemaChoiceButtons = Array.from(document.querySelectorAll("[data-cinema-video]"));
   const closeCinema = document.querySelector("[data-close-cinema]");
-  const cinemaGif = "https://media1.giphy.com/media/gWZGdyYm8qVLaJhkTS/giphy.gif";
+  const cinemaTitle = document.getElementById("cinema-title");
+  const cinemaSourceLink = document.getElementById("cinema-source-link");
+  const cinemaOrigin = "https://www.youtube-nocookie.com";
+  let activeCinemaVideoId = "OwUkHDnToXk";
+  let activeCinemaTitle = "Pingu’s Boogaloo";
+  let activeCinemaUrl = "https://www.youtube.com/watch?v=OwUkHDnToXk";
   let cinemaSoundWasEnabled = false;
+  let cinemaFrame = null;
+
+  function buildCinemaEmbedUrl(videoId) {
+    return cinemaOrigin + "/embed/" + videoId
+      + "?autoplay=1&rel=0&playsinline=1&modestbranding=1&enablejsapi=1";
+  }
+
+  function disposeCinemaFrame() {
+    pauseCinemaVideo();
+    if (!cinemaFrame) return;
+    cinemaFrame.src = "about:blank";
+    cinemaFrame.remove();
+    cinemaFrame = null;
+  }
 
   function mountCinema() {
     if (!cinemaPlayer) return;
-    const stage = document.createElement("div");
-    const character = document.createElement("img");
-    const orbit = document.createElement("span");
-    const caption = document.createElement("span");
-    const bars = document.createElement("span");
+    disposeCinemaFrame();
+    const frame = document.createElement("iframe");
 
-    stage.className = "cinema-loop";
-    character.src = cinemaGif;
-    character.alt = "Pingu 摇摇摆摆地吹出一声 NOOT";
-    character.width = 480;
-    character.height = 360;
-    orbit.className = "cinema-loop__orbit";
-    caption.className = "cinema-loop__caption";
-    caption.innerHTML = "<b>LIVE FROM THE ICE</b><small>NOOT / WIND / TINY CHIMES</small>";
-    bars.className = "cinema-loop__bars";
-    bars.setAttribute("aria-hidden", "true");
+    frame.src = buildCinemaEmbedUrl(activeCinemaVideoId);
+    frame.title = activeCinemaTitle + "（含原视频声音）";
+    frame.loading = "eager";
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    frame.allowFullscreen = true;
+    frame.addEventListener("error", function () {
+      announce("当前 Pingu 舞蹈视频暂时无法载入，请使用下方 YouTube 链接观看");
+    }, { once: true });
 
-    for (let index = 0; index < 9; index += 1) {
-      bars.appendChild(document.createElement("i"));
-    }
+    cinemaFrame = frame;
+    cinemaPlayer.replaceChildren(frame);
+  }
 
-    stage.append(orbit, character, bars, caption);
-    cinemaPlayer.replaceChildren(stage);
+  function pauseCinemaVideo() {
+    if (!cinemaFrame || !cinemaFrame.contentWindow) return;
+    cinemaFrame.contentWindow.postMessage(JSON.stringify({
+      event: "command",
+      func: "pauseVideo",
+      args: []
+    }), cinemaOrigin);
   }
 
   function unmountCinema() {
     if (!cinemaPlayer) return;
+    disposeCinemaFrame();
+
     const note = document.createElement("span");
-    note.textContent = "冰原声场将在这里启动";
+    note.textContent = "Pingu 的双片冰原舞会将在这里开始";
     cinemaPlayer.replaceChildren(note);
   }
 
-  async function openCinema() {
-    if (!cinemaDialog) return;
+  function selectCinemaVideo(button, shouldAnnounce) {
+    if (!button) return;
+
+    activeCinemaVideoId = button.dataset.cinemaVideo || activeCinemaVideoId;
+    activeCinemaTitle = button.dataset.cinemaTitle || activeCinemaTitle;
+    activeCinemaUrl = button.dataset.cinemaUrl || activeCinemaUrl;
+
+    cinemaChoiceButtons.forEach(function (choice) {
+      choice.setAttribute("aria-pressed", String(choice === button));
+    });
+
+    if (cinemaTitle) cinemaTitle.textContent = activeCinemaTitle;
+    if (cinemaSourceLink) cinemaSourceLink.href = activeCinemaUrl;
+    if (cinemaDialog && cinemaDialog.open) mountCinema();
+    if (shouldAnnounce) announce("已切换到 " + activeCinemaTitle + "，播放的是原视频声音");
+  }
+
+  function openCinema() {
+    if (!cinemaDialog || cinemaDialog.open) return;
     if (heroVideo) {
       heroVideo.pause();
       heroVideo.muted = true;
     }
+
     cinemaSoundWasEnabled = soundEnabled;
-    mountCinema();
-    cinemaDialog.showModal();
-
-    if (!soundEnabled) {
-      soundEnabled = true;
-      const available = await setIceSound(true);
-      if (!available) soundEnabled = false;
-      updateSoundButton();
-    }
-
-    announce("已打开 Pingu 冰原声音小剧场");
-  }
-
-  function restoreHeroAfterCinema() {
-    unmountCinema();
-    if (!cinemaSoundWasEnabled && soundEnabled) {
+    if (soundEnabled) {
       soundEnabled = false;
       setIceSound(false);
       updateSoundButton();
     }
+
+    cinemaDialog.showModal();
+    mountCinema();
+    announce("已打开 Pingu 双片冰原舞会，当前播放 " + activeCinemaTitle + " 的原视频声音");
+  }
+
+  function restoreHeroAfterCinema() {
+    unmountCinema();
+
+    if (cinemaSoundWasEnabled && !soundEnabled) {
+      soundEnabled = true;
+      updateSoundButton();
+      setIceSound(true).then(function (available) {
+        if (available) return;
+        soundEnabled = false;
+        updateSoundButton();
+      });
+    }
+
     if (heroVideo && heroVisible && !document.hidden) {
       heroVideo.muted = !soundEnabled;
       heroVideo.volume = 0.72;
       safePlay(heroVideo);
     }
+
+    cinemaSoundWasEnabled = false;
   }
 
   openCinemaButtons.forEach(function (button) {
     button.addEventListener("click", openCinema);
   });
+
+  cinemaChoiceButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      selectCinemaVideo(button, true);
+    });
+  });
+
+  if (cinemaChoiceButtons.length > 0) {
+    selectCinemaVideo(cinemaChoiceButtons[0], false);
+  }
 
   if (cinemaDialog) {
     cinemaDialog.addEventListener("close", restoreHeroAfterCinema);

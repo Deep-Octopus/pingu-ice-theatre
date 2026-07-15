@@ -18,6 +18,7 @@
   <link rel="preconnect" href="https://images.contentstack.io">
   <link rel="preconnect" href="https://media1.giphy.com">
   <link rel="preconnect" href="https://media4.giphy.com">
+  <link rel="preconnect" href="https://www.youtube-nocookie.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@400..700&family=Noto+Sans+SC:wght@400;500;700;800;900&family=Nunito+Sans:opsz,wght@6..12,300..900&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -92,7 +93,7 @@
       <li><a href="#hello" data-scene-link="hello"><span>01</span><b>SAY HELLO</b></a></li>
       <li><a href="#home" data-scene-link="home"><span>02</span><b>HOME ON ICE</b></a></li>
       <li><a href="#play" data-scene-link="play"><span>03</span><b>OUT TO PLAY</b></a></li>
-      <li><a href="#sound-of-snow" data-scene-link="sound-of-snow"><span>04</span><b>SOUND OF SNOW</b></a></li>
+      <li><a href="#sound-of-snow" data-scene-link="sound-of-snow"><span>04</span><b>ICE DANCE</b></a></li>
       <li><a href="#finale" data-scene-link="finale"><span>05</span><b>ONE MORE NOOT</b></a></li>
     </ol>
   </nav>
@@ -276,15 +277,16 @@
     <section class="scene sound" id="sound-of-snow" data-scene="sound-of-snow" data-theme="dark" aria-labelledby="sound-title">
       <div class="sound__glow" aria-hidden="true"></div>
       <div class="sound__copy">
-        <p class="eyebrow eyebrow--snow reveal"><span>04</span> THE SOUND OF SNOW</p>
-        <h2 class="display-title display-title--snow reveal" id="sound-title">雪会发出<br>什么声音？</h2>
-        <p class="body-copy body-copy--snow reveal">点开冰洞，听 Pingu 把冰柱变成一场小小的音乐会。动图与冰原声场只会在你的点击之后启动。</p>
+        <p class="eyebrow eyebrow--snow reveal"><span>04</span> DANCE ON ICE</p>
+        <h2 class="display-title display-title--snow reveal" id="sound-title">跟着 Pingu<br>摇一摇。</h2>
+        <p class="body-copy body-copy--snow reveal">点开冰洞，在官方《Pingu’s Boogaloo》和经典《The Pingu Dance》之间切换。舞步、音乐和每一声 NOOT 都来自各自原视频，只有点击播放后才会出声。</p>
       </div>
 
-      <button class="sound-cave reveal" type="button" data-open-cinema aria-label="打开 Pingu 冰原声音小剧场">
+      <button class="sound-cave reveal" type="button" data-open-cinema aria-haspopup="dialog" aria-controls="cinema-dialog" aria-label="打开 Pingu 双片冰原舞会">
         <img
+          class="sound-cave__art"
           src="https://image.tmdb.org/t/p/original/wy25pWc2VOZlJY80fMQOfeF5E56.jpg"
-          alt="Pingu 把嘴变成长喇叭"
+          alt=""
           width="3840"
           height="2160"
           loading="lazy"
@@ -292,7 +294,7 @@
         >
         <span class="sound-cave__frost" aria-hidden="true"></span>
         <span class="sound-cave__disc" aria-hidden="true"><i>▶</i></span>
-          <span class="sound-cave__label"><b>PLAY THE ICE</b><small>互动声场 · 点击开启</small></span>
+          <span class="sound-cave__label"><b>PLAY THE DANCE</b><small>双片舞会 · 原视频声音</small></span>
       </button>
 
       <img
@@ -306,7 +308,7 @@
         data-parallax="20"
       >
 
-      <p class="sound__vertical" aria-hidden="true">LISTEN / NOOT / REPEAT</p>
+      <p class="sound__vertical" aria-hidden="true">MOVE / NOOT / REPEAT</p>
     </section>
 
     <section class="scene finale" id="finale" data-scene="finale" data-theme="light" aria-labelledby="finale-title">
@@ -364,7 +366,7 @@
         <a href="#hello" data-dialog-link><span>01</span><b>SAY HELLO</b><small>认识 Pingu</small></a>
         <a href="#home" data-dialog-link><span>02</span><b>HOME ON ICE</b><small>冰原上的家</small></a>
         <a href="#play" data-dialog-link><span>03</span><b>OUT TO PLAY</b><small>每天一场冒险</small></a>
-        <a href="#sound-of-snow" data-dialog-link><span>04</span><b>SOUND OF SNOW</b><small>听见冰柱</small></a>
+        <a href="#sound-of-snow" data-dialog-link><span>04</span><b>ICE DANCE</b><small>跟着原片跳舞</small></a>
         <a href="#finale" data-dialog-link><span>05</span><b>ONE MORE NOOT</b><small>再滑一圈</small></a>
       </nav>
       <p class="episode-dialog__hint">TIP — 在键盘上依次输入 N O O T</p>
@@ -375,17 +377,37 @@
     <div class="cinema-dialog__inner">
       <div class="cinema-dialog__header">
         <div>
-          <p>PINGU ICE SESSION</p>
-          <h2 id="cinema-title">冰柱会唱歌</h2>
+          <p>PINGU ICE DANCE · DOUBLE BILL</p>
+          <h2 id="cinema-title">Pingu’s Boogaloo</h2>
         </div>
         <button class="dialog-close dialog-close--light" type="button" data-close-cinema aria-label="关闭影片">×</button>
       </div>
+      <div class="cinema-dialog__playlist" role="group" aria-label="选择 Pingu 舞蹈视频">
+        <button
+          type="button"
+          data-cinema-video="OwUkHDnToXk"
+          data-cinema-title="Pingu’s Boogaloo"
+          data-cinema-url="https://www.youtube.com/watch?v=OwUkHDnToXk"
+          aria-pressed="true"
+        >
+          <span>01</span><b>Pingu’s Boogaloo</b><small>官方频道 · 02:58</small>
+        </button>
+        <button
+          type="button"
+          data-cinema-video="36BK2x8pFI8"
+          data-cinema-title="The Pingu Dance"
+          data-cinema-url="https://www.youtube.com/watch?v=36BK2x8pFI8"
+          aria-pressed="false"
+        >
+          <span>02</span><b>The Pingu Dance</b><small>经典舞步 · 02:22</small>
+        </button>
+      </div>
       <div class="cinema-dialog__player" id="cinema-player">
-        <span>冰原声场将在这里启动</span>
+        <span>Pingu 的官方冰原舞会将在这里开始</span>
       </div>
       <div class="cinema-dialog__footer">
-        <p>动图与合成冰原声只在你的点击后运行；关闭窗口会恢复原来的声音状态。</p>
-        <a href="https://www.pingu.jp/dvd/" target="_blank" rel="noreferrer">在 PINGU.JP 查看官方片段 ↗</a>
+        <p><strong>ORIGINAL VIDEO AUDIO</strong> 两支片段均使用各自原视频内的画面与声音，本站不重新配音；关闭窗口会恢复网页原来的声音状态。</p>
+        <a id="cinema-source-link" href="https://www.youtube.com/watch?v=OwUkHDnToXk" target="_blank" rel="noreferrer">在 YOUTUBE 查看当前视频 ↗</a>
       </div>
     </div>
   </dialog>
