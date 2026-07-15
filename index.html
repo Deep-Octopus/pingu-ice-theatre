@@ -1,0 +1,408 @@
+<!doctype html>
+<html class="no-js" lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="一个以经典粘土动画 Pingu 为灵感的非商业互动网页原型。">
+  <meta name="theme-color" content="#b9e2e8">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23172126'/%3E%3Cellipse cx='32' cy='38' rx='17' ry='19' fill='%23fff9ef'/%3E%3Ccircle cx='25' cy='25' r='3' fill='%23fff9ef'/%3E%3Ccircle cx='39' cy='25' r='3' fill='%23fff9ef'/%3E%3Cpath d='M25 31h14l-7 8z' fill='%23f0a330'/%3E%3C/svg%3E">
+  <title>NOOT NOOT — Pingu's Little Ice World</title>
+
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://www.pingu.jp">
+  <link rel="preconnect" href="https://image.tmdb.org">
+  <link rel="preconnect" href="https://images.contentstack.io">
+  <link rel="preconnect" href="https://media1.giphy.com">
+  <link rel="preconnect" href="https://media4.giphy.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@400..700&family=Noto+Sans+SC:wght@400;500;700;800;900&family=Nunito+Sans:opsz,wght@6..12,300..900&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="is-loading" data-theme="light">
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+  <div class="loader" id="loader" role="status" aria-live="polite" aria-label="正在搭建冰原粘土舞台">
+    <div class="loader__ice loader__ice--top" aria-hidden="true"></div>
+    <div class="loader__ice loader__ice--bottom" aria-hidden="true"></div>
+    <div class="loader__content">
+      <p class="loader__kicker">BUILDING A TINY ICE WORLD</p>
+      <div class="loader__character-wrap">
+        <img
+          class="loader__character"
+          src="https://media4.giphy.com/media/tqxzBadckWibAy8jgs/giphy.gif"
+          alt=""
+          width="480"
+          height="270"
+          fetchpriority="high"
+        >
+      </div>
+      <p class="loader__word">NOOT<span>.</span></p>
+      <div class="loader__blocks" aria-hidden="true">
+        <i></i><i></i><i></i>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <a class="brand" href="#arrival" aria-label="返回 Pingu 冰原首页">
+      <span class="brand__plate">
+        <img
+          src="https://image.tmdb.org/t/p/original/s7sEFgmAhuLlONMFPDbPyusKPDt.png"
+          alt="Pingu"
+          width="967"
+          height="540"
+        >
+      </span>
+      <span class="brand__note" aria-hidden="true">ICE WORLD / 1980</span>
+    </a>
+
+    <div class="site-header__actions">
+      <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" aria-label="开启冰原片场声音">
+        <span class="sound-toggle__clay" aria-hidden="true">
+          <i></i><i></i><i></i>
+        </span>
+        <span class="sound-toggle__text">SOUND OFF</span>
+        <img
+          class="sound-toggle__pingu"
+          src="https://media1.giphy.com/media/gWZGdyYm8qVLaJhkTS/giphy.gif"
+          alt=""
+          width="480"
+          height="360"
+          loading="lazy"
+        >
+      </button>
+
+      <button class="episode-button" id="episode-button" type="button" aria-haspopup="dialog" aria-controls="episode-dialog">
+        <span>EP.</span>
+        <i aria-hidden="true"></i>
+      </button>
+    </div>
+  </header>
+
+  <nav class="episode-rail" aria-label="章节导航">
+    <span class="episode-rail__track" aria-hidden="true">
+      <i id="rail-progress"></i>
+    </span>
+    <ol>
+      <li><a class="is-active" href="#arrival" data-scene-link="arrival"><span>00</span><b>NOOT NOOT</b></a></li>
+      <li><a href="#hello" data-scene-link="hello"><span>01</span><b>SAY HELLO</b></a></li>
+      <li><a href="#home" data-scene-link="home"><span>02</span><b>HOME ON ICE</b></a></li>
+      <li><a href="#play" data-scene-link="play"><span>03</span><b>OUT TO PLAY</b></a></li>
+      <li><a href="#sound-of-snow" data-scene-link="sound-of-snow"><span>04</span><b>SOUND OF SNOW</b></a></li>
+      <li><a href="#finale" data-scene-link="finale"><span>05</span><b>ONE MORE NOOT</b></a></li>
+    </ol>
+  </nav>
+
+  <main id="main-content">
+    <svg class="page-crack" aria-hidden="true" viewBox="0 0 100 1200" preserveAspectRatio="none">
+      <path class="page-crack__shadow" pathLength="1" d="M50 0 L43 62 L58 128 L42 204 L61 286 L47 363 L56 445 L39 523 L60 604 L44 690 L63 768 L48 848 L59 925 L40 1006 L55 1081 L48 1200"></path>
+      <path class="page-crack__progress" id="page-crack-progress" pathLength="1" d="M50 0 L43 62 L58 128 L42 204 L61 286 L47 363 L56 445 L39 523 L60 604 L44 690 L63 768 L48 848 L59 925 L40 1006 L55 1081 L48 1200"></path>
+    </svg>
+
+    <section class="scene hero" id="arrival" data-scene="arrival" data-theme="light" aria-labelledby="hero-title">
+      <div class="hero__media" aria-hidden="true">
+        <img
+          class="hero__fallback"
+          src="https://image.tmdb.org/t/p/original/wribqQ1Pu3AjVHiHWk1i5QhrbDE.jpg"
+          alt=""
+          width="2048"
+          height="1152"
+          fetchpriority="high"
+        >
+        <div class="hero__media-error">
+          <span>PINGU WADDLED OFFLINE</span>
+        </div>
+      </div>
+
+      <div class="hero__veil" aria-hidden="true"></div>
+      <div class="hero__aurora hero__aurora--one" data-parallax="9" aria-hidden="true"></div>
+      <div class="hero__aurora hero__aurora--two" data-parallax="15" aria-hidden="true"></div>
+      <div class="hero__snow hero__snow--back" data-parallax="7" aria-hidden="true"></div>
+      <div class="hero__snow hero__snow--front" data-parallax="18" aria-hidden="true"></div>
+      <div class="hero__footprints" id="hero-footprints" aria-hidden="true"></div>
+
+      <div class="hero__content clay-panel" data-pointer-layer="0.45">
+        <p class="eyebrow reveal-item"><span>00</span> A LITTLE WORLD MADE BY HAND</p>
+        <h1 class="hero__title reveal-item" id="hero-title">
+          <span>NOOT</span>
+          <span>NOOT<span class="hero__dot">.</span></span>
+        </h1>
+        <p class="hero__lede reveal-item">欢迎来到一座用粘土、冰雪和一点点小麻烦搭起来的世界。</p>
+        <div class="hero__actions reveal-item">
+          <a class="clay-button clay-button--orange" href="#hello">
+            <span>滑进冰原</span>
+            <i aria-hidden="true">↘</i>
+          </a>
+          <span class="hero__hint">SCROLL TO WADDLE</span>
+        </div>
+      </div>
+
+      <div class="hero__stamp" data-pointer-layer="0.8" aria-hidden="true">
+        <span>HANDMADE<br>ICE WORLD</span>
+        <b>✦</b>
+      </div>
+
+      <p class="hero__chapter-mark" aria-hidden="true">PINGU / THE LITTLE ICE WORLD</p>
+    </section>
+
+    <section class="scene hello" id="hello" data-scene="hello" data-theme="light" aria-labelledby="hello-title">
+      <div class="scene__number reveal" aria-hidden="true">01</div>
+      <div class="hello__copy">
+        <p class="eyebrow reveal"><span>01</span> SAY HELLO</p>
+        <h2 class="display-title reveal" id="hello-title">一个不需要<br><em>翻译</em>的朋友。</h2>
+        <p class="body-copy reveal">Pingu 说着谁也翻译不出的企鹅语，却总能让人听懂：好奇、委屈、骄傲，还有闯祸后那一点点心虚。</p>
+
+        <dl class="hello__traits reveal" aria-label="Pingu 的性格">
+          <div><dt>WADDLE</dt><dd>摇摇摆摆地出发</dd></div>
+          <div><dt>WONDER</dt><dd>对一切保持好奇</dd></div>
+          <div><dt>NOOT</dt><dd>把情绪吹成喇叭</dd></div>
+        </dl>
+      </div>
+
+      <figure class="hello__portrait reveal" data-tilt data-parallax="20">
+        <div class="hello__portrait-frame media-shell">
+          <img
+            src="https://images.contentstack.io/v3/assets/bltc12136c3b9f23503/blt396881f2c2e2f61c/67167c48177105f07873a2cb/PIN01_07.jpg?width=1400&quality=82"
+            alt="Pingu 在冰雪世界里挥手"
+            width="1400"
+            height="1737"
+            loading="lazy"
+            decoding="async"
+          >
+          <span class="media-shell__shine" aria-hidden="true"></span>
+        </div>
+        <figcaption>HELLO FROM THE SOUTH POLE-ish</figcaption>
+      </figure>
+
+      <span class="hello__giant-noot" aria-hidden="true">NOOT!</span>
+      <div class="hello__clay-orb hello__clay-orb--red" data-parallax="28" aria-hidden="true"></div>
+      <div class="hello__clay-orb hello__clay-orb--yellow" data-parallax="12" aria-hidden="true"></div>
+    </section>
+
+    <section class="scene home" id="home" data-scene="home" data-theme="warm" aria-labelledby="home-title">
+      <div class="home__snowcap" aria-hidden="true"></div>
+      <div class="home__intro">
+        <p class="eyebrow eyebrow--snow reveal"><span>02</span> HOME ON ICE</p>
+        <h2 class="display-title display-title--snow reveal" id="home-title">外面很冷。<br>家里刚刚好。</h2>
+      </div>
+
+      <figure class="home__photo reveal" data-tilt data-parallax="14">
+        <div class="media-shell media-shell--warm">
+          <img
+            src="https://image.tmdb.org/t/p/original/uPdrip5FUicOO0hTnxsLWPcWSaJ.jpg"
+            alt="Pingu 在卧室里和妈妈玩耍"
+            width="1280"
+            height="720"
+            loading="lazy"
+            decoding="async"
+          >
+          <span class="media-shell__shine" aria-hidden="true"></span>
+        </div>
+        <figcaption>BEDTIME, STORIES, AND PROBABLY A LITTLE TROUBLE.</figcaption>
+      </figure>
+
+      <div class="home__copy reveal">
+        <p>冰屋不是背景，而是每次冒险的起点与终点。Pinga、爸爸妈妈，还有 Robby，把南极变成了一处永远有人等你回来的家。</p>
+        <ul>
+          <li><span>01</span> 一顿热乎乎的家庭晚餐</li>
+          <li><span>02</span> 一场很快就会和好的争吵</li>
+          <li><span>03</span> 一件明天还会再犯的小错</li>
+        </ul>
+      </div>
+
+      <img
+        class="home__cast reveal"
+        src="https://image.tmdb.org/t/p/original/s7sEFgmAhuLlONMFPDbPyusKPDt.png"
+        alt="Pingu 手写标志"
+        width="967"
+        height="540"
+        loading="lazy"
+        decoding="async"
+        data-parallax="25"
+      >
+
+      <span class="home__word" aria-hidden="true">TOGETHER</span>
+    </section>
+
+    <section class="scene play" id="play" data-scene="play" data-theme="light" aria-labelledby="play-title">
+      <header class="play__header">
+        <p class="eyebrow reveal"><span>03</span> OUT TO PLAY</p>
+        <h2 class="display-title reveal" id="play-title">每天都能变成<br><em>一场冒险。</em></h2>
+        <p class="body-copy reveal">在 Pingu 的世界里，雪坡、水管和一颗普通的蛋，都足够让平凡的一天失去控制。</p>
+      </header>
+
+      <div class="play__slope" aria-hidden="true"></div>
+      <span class="play__verb play__verb--slide" aria-hidden="true">SLIDE</span>
+      <span class="play__verb play__verb--splash" aria-hidden="true">SPLASH</span>
+
+      <figure class="story-frame story-frame--ski reveal" data-tilt data-parallax="18">
+        <div class="media-shell media-shell--ice">
+          <img
+            src="https://image.tmdb.org/t/p/original/avGWwxjkXLyfhrcDiOMAg5b1U0w.jpg"
+            alt="Pingu 仰面摔倒在地上"
+            width="1280"
+            height="720"
+            loading="lazy"
+            decoding="async"
+          >
+          <span class="media-shell__shine" aria-hidden="true"></span>
+        </div>
+        <figcaption><b>FRAME 01</b><span>先弄清楚发生了什么，再想办法站起来。</span></figcaption>
+      </figure>
+
+      <figure class="story-frame story-frame--hose reveal" data-tilt data-parallax="30">
+        <div class="media-shell media-shell--ice">
+          <img
+            src="https://image.tmdb.org/t/p/original/nmjerNLKYeEAato5LxcTBhHaM07.jpg"
+            alt="Pingu 在冰原上挥手"
+            width="1280"
+            height="720"
+            loading="lazy"
+            decoding="async"
+          >
+          <span class="media-shell__shine" aria-hidden="true"></span>
+        </div>
+        <figcaption><b>FRAME 02</b><span>计划很简单。结果通常不是。</span></figcaption>
+      </figure>
+
+      <p class="play__aside reveal">A TINY TROUBLE<br><span>BECOMES</span><br>A BIG STORY.</p>
+      <div class="play__fish" data-parallax="42" aria-hidden="true">◆</div>
+    </section>
+
+    <section class="scene sound" id="sound-of-snow" data-scene="sound-of-snow" data-theme="dark" aria-labelledby="sound-title">
+      <div class="sound__glow" aria-hidden="true"></div>
+      <div class="sound__copy">
+        <p class="eyebrow eyebrow--snow reveal"><span>04</span> THE SOUND OF SNOW</p>
+        <h2 class="display-title display-title--snow reveal" id="sound-title">雪会发出<br>什么声音？</h2>
+        <p class="body-copy body-copy--snow reveal">点开冰洞，听 Pingu 把冰柱变成一场小小的音乐会。动图与冰原声场只会在你的点击之后启动。</p>
+      </div>
+
+      <button class="sound-cave reveal" type="button" data-open-cinema aria-label="打开 Pingu 冰原声音小剧场">
+        <img
+          src="https://image.tmdb.org/t/p/original/wy25pWc2VOZlJY80fMQOfeF5E56.jpg"
+          alt="Pingu 把嘴变成长喇叭"
+          width="3840"
+          height="2160"
+          loading="lazy"
+          decoding="async"
+        >
+        <span class="sound-cave__frost" aria-hidden="true"></span>
+        <span class="sound-cave__disc" aria-hidden="true"><i>▶</i></span>
+          <span class="sound-cave__label"><b>PLAY THE ICE</b><small>互动声场 · 点击开启</small></span>
+      </button>
+
+      <img
+        class="sound__pingu reveal"
+        src="https://media1.giphy.com/media/gWZGdyYm8qVLaJhkTS/giphy.gif"
+        alt=""
+        width="480"
+        height="360"
+        loading="lazy"
+        aria-hidden="true"
+        data-parallax="20"
+      >
+
+      <p class="sound__vertical" aria-hidden="true">LISTEN / NOOT / REPEAT</p>
+    </section>
+
+    <section class="scene finale" id="finale" data-scene="finale" data-theme="light" aria-labelledby="finale-title">
+      <div class="finale__sun" data-parallax="20" aria-hidden="true"></div>
+      <div class="finale__content">
+        <p class="eyebrow reveal"><span>05</span> WALK HOME</p>
+        <h2 class="finale__title reveal" id="finale-title">ONE MORE<br><span>NOOT?</span></h2>
+        <p class="body-copy reveal">冰原安静下来了。但只要再点一次，一切又会从那声熟悉的问候开始。</p>
+        <button class="clay-button clay-button--ink reveal" id="replay-button" type="button">
+          <span>再滑一圈</span>
+          <i aria-hidden="true">↟</i>
+        </button>
+      </div>
+
+      <div class="finale__character reveal" data-parallax="28">
+        <img
+          src="https://media4.giphy.com/media/tqxzBadckWibAy8jgs/giphy.gif"
+          alt="Pingu 摇摇摆摆地走着"
+          width="480"
+          height="270"
+          loading="lazy"
+        >
+        <span class="finale__shadow" aria-hidden="true"></span>
+      </div>
+
+      <div class="finale__footprints" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+
+      <footer class="site-footer">
+        <div class="site-footer__brand">
+          <img src="https://image.tmdb.org/t/p/original/s7sEFgmAhuLlONMFPDbPyusKPDt.png" alt="Pingu" width="967" height="540" loading="lazy">
+          <span>AN UNOFFICIAL, NON-COMMERCIAL TRIBUTE</span>
+        </div>
+        <p>网页设计与代码：纯 HTML、CSS、JavaScript。角色及原始影像版权归其各自权利人所有。</p>
+        <nav aria-label="素材来源">
+          <a href="https://www.pingu.jp/" target="_blank" rel="noreferrer">PINGU.JP</a>
+          <a href="https://corporate.mattel.com/news/noot-noot-mattel-and-aardman-to-co-develop-pingu-animated-tv-series" target="_blank" rel="noreferrer">MATTEL</a>
+          <a href="https://www.themoviedb.org/tv/9262-pingu/images/backdrops" target="_blank" rel="noreferrer">TMDB</a>
+          <a href="https://giphy.com/pingu" target="_blank" rel="noreferrer">GIPHY</a>
+          <a href="https://www.youtube.com/user/pingu" target="_blank" rel="noreferrer">YOUTUBE</a>
+        </nav>
+      </footer>
+    </section>
+  </main>
+
+  <dialog class="episode-dialog" id="episode-dialog" aria-labelledby="episode-dialog-title">
+    <div class="episode-dialog__inner">
+      <div class="episode-dialog__topline">
+        <p id="episode-dialog-title">CHOOSE AN EPISODE</p>
+        <button class="dialog-close" type="button" data-close-episodes aria-label="关闭章节目录">×</button>
+      </div>
+      <nav aria-label="移动端章节目录">
+        <a href="#arrival" data-dialog-link><span>00</span><b>NOOT NOOT</b><small>欢迎来到冰原</small></a>
+        <a href="#hello" data-dialog-link><span>01</span><b>SAY HELLO</b><small>认识 Pingu</small></a>
+        <a href="#home" data-dialog-link><span>02</span><b>HOME ON ICE</b><small>冰原上的家</small></a>
+        <a href="#play" data-dialog-link><span>03</span><b>OUT TO PLAY</b><small>每天一场冒险</small></a>
+        <a href="#sound-of-snow" data-dialog-link><span>04</span><b>SOUND OF SNOW</b><small>听见冰柱</small></a>
+        <a href="#finale" data-dialog-link><span>05</span><b>ONE MORE NOOT</b><small>再滑一圈</small></a>
+      </nav>
+      <p class="episode-dialog__hint">TIP — 在键盘上依次输入 N O O T</p>
+    </div>
+  </dialog>
+
+  <dialog class="cinema-dialog" id="cinema-dialog" aria-labelledby="cinema-title">
+    <div class="cinema-dialog__inner">
+      <div class="cinema-dialog__header">
+        <div>
+          <p>PINGU ICE SESSION</p>
+          <h2 id="cinema-title">冰柱会唱歌</h2>
+        </div>
+        <button class="dialog-close dialog-close--light" type="button" data-close-cinema aria-label="关闭影片">×</button>
+      </div>
+      <div class="cinema-dialog__player" id="cinema-player">
+        <span>冰原声场将在这里启动</span>
+      </div>
+      <div class="cinema-dialog__footer">
+        <p>动图与合成冰原声只在你的点击后运行；关闭窗口会恢复原来的声音状态。</p>
+        <a href="https://www.pingu.jp/dvd/" target="_blank" rel="noreferrer">在 PINGU.JP 查看官方片段 ↗</a>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="noot-surprise" id="noot-surprise" aria-hidden="true">
+    <img src="https://media1.giphy.com/media/gWZGdyYm8qVLaJhkTS/giphy.gif" alt="" width="480" height="360">
+    <p>NOOT<br>NOOT!</p>
+    <div class="noot-surprise__balls" id="noot-balls" aria-hidden="true"></div>
+  </div>
+
+  <p class="sr-only" id="live-region" aria-live="polite"></p>
+
+  <noscript>
+    <style>.loader{display:none!important}body{overflow:auto!important}.reveal{opacity:1!important;transform:none!important}</style>
+    <div class="noscript-note">该网页需要 JavaScript 才能播放互动，但所有主要内容仍可继续浏览。</div>
+  </noscript>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
